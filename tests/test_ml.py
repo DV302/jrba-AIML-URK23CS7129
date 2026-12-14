@@ -53,3 +53,9 @@ def test_split_and_scale_no_leakage():
 def test_apply_threshold_custom_cutoff():
     assert ml_utils.apply_threshold([0.2, 0.5, 0.71]) == [0, 1, 1]
     assert ml_utils.apply_threshold([0.3, 0.29], 0.3) == [1, 0]
+
+
+def test_confusion_counts_fp_fn():
+    y_true = [1, 0, 1, 1, 0, 0, 1, 0]
+    y_pred = [1, 0, 0, 1, 1, 0, 0, 0]
+    assert ml_utils.confusion_counts(y_true, y_pred) == (3, 1, 2, 2)

@@ -32,3 +32,9 @@ def test_baseline_model(customers):
 
 
 # ---- my own tests below ----
+
+
+def test_encode_labels_case_spaces_and_invalid():
+    assert ml_utils.encode_labels(["Yes", " no ", "YES", "No"]) == [1, 0, 1, 0]
+    with pytest.raises(KeyError):
+        ml_utils.encode_labels(["maybe"])

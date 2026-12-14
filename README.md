@@ -1,3 +1,4 @@
+
 # Malligai Fibernet – Churn Prediction & Support Ticket Classifier
 
 **Student:** V. Devesh  
@@ -33,3 +34,6 @@ Run all commands from the top folder of the repository:
 ```bash
 python -m pytest -v
 ```
+
+# jrba-AIML-URK23CS7129
+JRBA Section B Practical Assessment - AI/ML Developer

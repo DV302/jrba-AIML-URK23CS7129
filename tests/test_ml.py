@@ -67,3 +67,9 @@ def test_precision_recall_zero_denominator():
     assert ml_utils.precision_recall(y_true, y_pred) == (0.667, 0.5)
     assert ml_utils.precision_recall([1, 1, 0], [0, 0, 0]) == (0.0, 0.0)
     assert ml_utils.precision_recall([0, 0, 0], [1, 1, 0]) == (0.0, 0.0)
+
+
+def test_f1_harmonic_mean():
+    assert ml_utils.f1(1.0, 0.5) == 0.667
+    assert ml_utils.f1(0.667, 0.5) == 0.572
+    assert ml_utils.f1(0, 0) == 0.0

@@ -48,3 +48,8 @@ def test_split_and_scale_no_leakage():
     assert len(X_te) == 10
     assert sum(y_te) == 3
     assert X_tr.mean(axis=0) == pytest.approx([0.0, 0.0], abs=1e-6)
+
+
+def test_apply_threshold_custom_cutoff():
+    assert ml_utils.apply_threshold([0.2, 0.5, 0.71]) == [0, 1, 1]
+    assert ml_utils.apply_threshold([0.3, 0.29], 0.3) == [1, 0]

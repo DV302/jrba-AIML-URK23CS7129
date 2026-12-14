@@ -38,3 +38,13 @@ def test_encode_labels_case_spaces_and_invalid():
     assert ml_utils.encode_labels(["Yes", " no ", "YES", "No"]) == [1, 0, 1, 0]
     with pytest.raises(KeyError):
         ml_utils.encode_labels(["maybe"])
+
+
+def test_split_and_scale_no_leakage():
+    X = [[float(i), float(i * i)] for i in range(40)]
+    y = [0] * 28 + [1] * 12
+    X_tr, X_te, y_tr, y_te, scaler = ml_utils.split_and_scale(X, y)
+    assert len(X_tr) == 30
+    assert len(X_te) == 10
+    assert sum(y_te) == 3
+    assert X_tr.mean(axis=0) == pytest.approx([0.0, 0.0], abs=1e-6)
